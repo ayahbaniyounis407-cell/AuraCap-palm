@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استبيان التقييم الفني والزراعي لتطوير مشاريع أرصدة الكربون (Carbon Credits) – مزارع النخيل في الأردن</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7f5;--card:#fff;--tx:#1b2a24;--mut:#5d6f66;--pri:#1f7a5a;--pri2:#e3f3ec;--bd:#d3ddd7;--err:#c0392b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121916;--card:#1b2420;--tx:#e8f0ec;--mut:#9fb2a8;--pri:#4cc79a;--pri2:#1f3a30;--bd:#2f3d36;--err:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121916;--card:#1b2420;--tx:#e8f0ec;--mut:#9fb2a8;--pri:#4cc79a;--pri2:#1f3a30;--bd:#2f3d36;--err:#ff8a7a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:0 0 14px}
+h1{font-size:1.3rem;margin:0 0 8px;color:var(--pri)}
+h2{font-size:1.05rem;margin:0;color:var(--pri)}
+.desc{color:var(--mut);font-size:.92rem;margin:0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+.track{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--pri);transition:width .25s}
+.pc{font-size:.8rem;color:var(--mut);margin-top:4px}
+.q label.t{display:block;font-weight:600;margin-bottom:6px}
+.n{color:var(--pri);margin-inline-end:6px}
+.req{color:var(--err);margin-inline-start:4px}
+.h{font-size:.82rem;color:var(--mut);margin:-2px 0 8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
+.o:has(input:checked){background:var(--pri2);border-color:var(--pri)}
+.o input{margin-top:6px;accent-color:var(--pri)}
+.q.bad{border-color:var(--err)}
+.e{display:none;color:var(--err);font-size:.85rem;margin-top:6px}
+.q.bad .e{display:block}
+button{font:inherit;border:0;border-radius:10px;padding:11px 18px;background:var(--pri);color:#fff;cursor:pointer;margin:4px 0 4px 8px}
+button.s{background:var(--pri2);color:var(--pri);border:1px solid var(--pri)}
+#out{display:none}
+#txt{min-height:220px;direction:rtl;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>استبيان التقييم الفني والزراعي لتطوير مشاريع أرصدة الكربون (Carbon Credits) – مزارع النخيل في الأردن</h1>
+<p class="desc">يهدف هذا الاستبيان الهندسي والزراعي إلى جمع البيانات التشغيلية والكميات الدقيقة (المياه، الكهرباء، الأسمدة، الزبل، ومخلفات التقليم) لتحديد حجم أرصدة الكربون (Carbon Credits) التي يمكن لمزرعتكم إصدارها وتحويلها إلى عائد مالي إضافي، وقياس رغبتكم في الانضمام لهذا المشروع. جميع البيانات سرية وتُستخدم حصراً لأغراض التقييم الفني. الحقول المعلّمة بـ * إلزامية.</p>
+</div>
+<div class="bar"><div class="track"><div id="fill"></div></div><div class="pc" id="pc"></div></div>
+<form id="f" onsubmit="return false"></form>
+<div class="card" id="act"><button id="go">إنهاء وتجهيز الإجابات</button><span class="desc" id="msg"></span></div>
+<div class="card" id="out">
+<h2>إجاباتكم جاهزة</h2>
+<p class="desc">انسخوا النص أو احفظوه كملف، ثم أرسلوه إلى فريق AuraCap عبر البريد الإلكتروني أو واتساب.</p>
+<textarea id="txt" readonly></textarea>
+<button id="sd">إرسال الإجابات مباشرة إلى AuraCap</button><button id="cp">نسخ النص</button><button class="s" id="ed">تعديل الإجابات</button>
+<span class="desc" id="cm"></span>
+</div>
+</main>
+<script>
+const S=[
+["القسم الأول: البيانات الأساسية ومساحة المزرعة (Farm Profile)",[
+["اسم المزرعة / الشركة المالكة، والاسم الكامل والمسمى الوظيفي لمُعبّئ النموذج","s",1],
+["رقم الهاتف (واتساب) والبريد الإلكتروني للتواصل","s",1],
+["الموقع الجغرافي للمزرعة","r",0,["الأغوار الشمالية / الوسطى","الأغوار الجنوبية / البحر الميت","منطقة الأزرق","وادي عربة / العقبة","منطقة أخرى (يرجى التحديد)"],"إذا اخترتم منطقة أخرى، اكتبوها في السؤال الأخير"],
+["المساحة الإجمالية للمزرعة (بالدونم الأردني = 1,000 م²) وعدد أشجار النخيل المزروعة وأعمارها التقريبية","p",0,0,"مثال: 500 دونم، 6,000 نخلة مجهول، أعمارها 7 سنوات، مع خطة توسع 100 دونم"]]],
+["القسم الثاني: النفايات الزراعية ومخلفات التقليم (Agricultural Waste & Pruning Residues)",[
+["كم تبلغ الكمية التقديرية لمخلفات تقليم النخيل السنوية في مزرعتكم (بالطن أو عدد الأحمال/القلابات سنوياً)؟","s",1,0,"تشمل السعف/الجريد، الليف، العذوق الفارغة، والنوى"],
+["كيف يتم التخلص من هذه المخلفات الزراعية حالياً؟","c",0,["الحرق المكشوف داخل المزرعة أو خارجها","نقلها إلى مكبات النفايات / البلدية","فرمها وتخميرها لإنتاج سماد عضوي (Compost) داخل المزرعة","تحويلها إلى فحم حيوي (Biochar)","بيعها أو إعطاؤها لمزارعين/مصانع أخرى (أعلاف، خشب، إلخ)"],"يمكن اختيار أكثر من إجابة"],
+["كم تبلغ التكلفة السنوية التقريبية (بالدينار الأردني) التي تتكبدها المزرعة لجمع ونقل أو التخلص من مخلفات التقليم؟","s",0]]],
+["القسم الثالث: الزبل (السماد البلدي) والأسمدة الكيماوية (Manure & Fertilizers)",[
+["هل تستخدم المزرعة الزبل (السماد البلدي / روث الأبقار أو الأغنام أو الدواجن)؟ وما هي الكمية السنوية بالطن أو المتر المكعب؟","s",1,0,"مثال: نعم، نستخدم 300 طن سنوياً من زبل الأبقار"],
+["ما هي حالة الزبل عند استخدامه وكيف يتم تخزينه؟","r",0,["يُشترى مخمراً ومعالجاً وجاهزاً (Composted) من مصانع متخصصة","يُشترى خاماً ويُخمر في أكوام داخل المزرعة قبل الاستخدام","يُوضع طازجاً/مباشرة في التربة دون تخمير","لا نستخدم الزبل نهائياً"],"مهم جداً لحساب انبعاثات غاز الميثان وأكسيد النيتروز"],
+["هل يوجد داخل المزرعة مزرعة مواشي أو دواجن تابعة لكم تُنتج الزبل، أم يتم شراؤه من الخارج؟","r",0,["يتم شراؤه من مزارع أو مصانع خارجية","يُنتج من حظائر مواشي/دواجن تابعة لنفس المزرعة"]],
+["ما هي أنواع وكميات الأسمدة الكيماوية (النيتروجينية والمركبة) المستخدمة سنوياً بالطن أو الكيلوغرام؟","p",0,0,"مثال: يوريا، سلفات الأمونيوم، نترات، سماد NPK، أحماض هيوميك"]]],
+["القسم الرابع: المياه والري (Water Consumption & Irrigation)",[
+["ما هي كمية المياه المستهلكة للري سنوياً أو شهرياً (بالمتر المكعب م³)؟","s",1,0,"أو اذكروا معدل الري اليومي للنخلة الواحدة باللتر"],
+["ما هي مصادر المياه في المزرعة ونسبة الاعتماد على كل مصدر؟","c",0,["مياه قناة الملك عبد الله / سلطة وادي الأردن","آبار ارتوازية خاصة (يرجى ذكر عدد الآبار وعمق الضخ إن أمكن)","مياه معالجة / محطات تنقية"],"اكتبوا النسب وعدد الآبار وعمق الضخ في السؤال الأخير"],
+["ما هو نظام الري المستخدم في المزرعة؟","r",0,["ري بالتنقيط (Drip Irrigation)","ري بالتنقيط تحت السطحي (Sub-surface Drip)","ري ذكي مزود بحساسات رطوبة ومراقبة آلية","ري سطحي / غمر"]]]],
+["القسم الخامس: الطاقة والكهرباء (Electricity & Fuel Consumption)",[
+["ما هو استهلاك المزرعة من الكهرباء (من الشبكة الوطنية) شهرياً أو سنوياً بالكيلوواط/ساعة (kWh) أو قيمة الفاتورة الشهرية بالدينار؟","s",1,0,"لآبار الضخ، التبريد، والفرز"],
+["هل يوجد في المزرعة نظام طاقة شمسية (Solar PV)؟","r",0,["نعم، وتغطي كامل استهلاك المزرعة (يرجى ذكر القدرة بالكيلوواط kWp)","نعم، وتغطي جزءاً من الاستهلاك (يرجى ذكر القدرة بالكيلوواط kWp)","لا يوجد، نعتمد كلياً على الشبكة الوطنية أو المولدات"],"اكتبوا القدرة بالكيلوواط في السؤال الأخير"],
+["ما هي كمية الديزل أو المحروقات المستهلكة سنوياً (باللتر) لتشغيل مضخات المياه، المولدات، والآليات الزراعية (التراكتورات)؟","s",0]]],
+["القسم السادس: الاهتمام بأرصدة الكربون والانضمام للمشروع (Carbon Credits Readiness)",[
+["هل لديكم معرفة مسبقة بموضوع أرصدة الكربون (Carbon Credits) وكيفية تحقيق عوائد مالية من الممارسات الزراعية المستدامة؟","r",0,["نعم، لدينا اطلاع جيد ونهتم بتطبيقها","سمعنا عنها ونرغب بفهم التفاصيل والعوائد المتوقعة","ليس لدينا فكرة سابقة ولكننا مهتمون بأي عائد إضافي للمزرعة"]],
+["هل ترغب إدارة المزرعة بالدخول في مشروع تطوير وإصدار أرصدة كربون معتمدة دولياً؟","r",0,["نعم، مهتمون جداً وجاهزون للبدء بدراسة الجدوى","مهتمون مبدئياً ونحتاج إلى اجتماع تعريفي وتوضيح الأرقام","غير مهتمين في الوقت الحالي"]],
+["في حال قررتم الدخول في المشروع، ما هو نظام العمل الذي تفضلونه؟","r",0,["نظام الشراكة (بدون تكلفة على المزرعة): تتكفل الجهة المطورة بكافة تكاليف القياس والتدقيق والتسجيل الدولي مقابل نسبة متفق عليها من أرباح بيع أرصدة الكربون","التمويل الذاتي للمزرعة: تتحمل المزرعة تكاليف التسجيل والتدقيق وتحتفظ بنسبة 100% من أرصدة الكربون لنفسها","نرغب بمناقشة الخيارين مع فريقكم الفني"]],
+["هل تم تسجيل المزرعة سابقاً في أي برنامج كربون أو الحصول على منح بيئية؟","r",0,["لا، المزرعة غير مسجلة في أي برنامج","نعم (يرجى التوضيح)"],"إذا كانت الإجابة نعم، وضّحوا في السؤال الأخير"],
+["تفاصيل وملاحظات إضافية","p",0,0,"اكتبوا هنا ما طُلب تحديده في الأسئلة السابقة (المنطقة، نسب مصادر المياه وعدد الآبار وعمق الضخ، قدرة الطاقة الشمسية kWp، البرامج السابقة) وأي ملاحظات أخرى"]]]
+];
+const f=document.getElementById('f'),Q=[];let k=0;
+const KEY='palm-q-v1';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+S.forEach(([st,qs])=>{
+  const sc=el('div','card');sc.appendChild(el('h2','',st));f.appendChild(sc);
+  qs.forEach(([t,ty,rq,op,h])=>{
+    k++;const id='q'+k,c=el('div','card q');c.id=id;
+    const l=el('label','t');l.appendChild(el('span','n',k+'.'));l.appendChild(document.createTextNode(t));
+    if(rq)l.appendChild(el('span','req','*'));c.appendChild(l);
+    if(h)c.appendChild(el('div','h',h));
+    let inputs=[];
+    if(ty==='s'||ty==='p'){const i=el(ty==='s'?'input':'textarea');if(ty==='s')i.type='text';i.name=id;l.htmlFor=id;i.id=id+'i';l.htmlFor=id+'i';c.appendChild(i);inputs=[i]}
+    else op.forEach(o=>{const lb=el('label','o'),i=el('input');i.type=ty==='r'?'radio':'checkbox';i.name=id;i.value=o;lb.appendChild(i);lb.appendChild(el('span','',o));c.appendChild(lb);inputs.push(i)});
+    c.appendChild(el('div','e','هذا الحقل إلزامي'));
+    f.appendChild(c);Q.push({id,k,t,ty,rq,c,inputs});
+  });
+});
+function val(q){
+  if(q.ty==='s'||q.ty==='p')return q.inputs[0].value.trim();
+  const v=q.inputs.filter(i=>i.checked).map(i=>i.value);return q.ty==='r'?(v[0]||''):v.join('؛ ');
+}
+function prog(){const n=Q.filter(q=>val(q)).length;
+  document.getElementById('fill').style.width=(n/Q.length*100)+'%';
+  document.getElementById('pc').textContent='تمت الإجابة على '+n+' من '+Q.length+' سؤالاً';}
+function save(){try{const d={};Q.forEach(q=>d[q.id]=q.inputs.map(i=>i.type==='text'||i.tagName==='TEXTAREA'?i.value:i.checked));localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;Q.forEach(q=>(d[q.id]||[]).forEach((v,j)=>{const i=q.inputs[j];if(!i)return;if(i.type==='text'||i.tagName==='TEXTAREA')i.value=v;else i.checked=v}))}catch(e){}}
+f.addEventListener('input',()=>{prog();save()});
+load();prog();
+const txt=document.getElementById('txt'),out=document.getElementById('out'),msg=document.getElementById('msg');
+document.getElementById('go').onclick=()=>{
+  let first=null;
+  Q.forEach(q=>{const bad=q.rq&&!val(q);q.c.classList.toggle('bad',bad);if(bad&&!first)first=q.c});
+  if(first){msg.textContent='يرجى استكمال الحقول الإلزامية.';first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  msg.textContent='';
+  let s='استبيان مزارع النخيل في الأردن\n\n';
+  S.forEach(([st,qs],si)=>{s+='== '+st+' ==\n';Q.filter(q=>qs.some(x=>x[0]===q.t)).forEach(q=>{s+=q.k+'. '+q.t+'\n   ← '+(val(q)||'(بدون إجابة)')+'\n'});s+='\n'});
+  txt.value=s;out.style.display='block';out.scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('ed').onclick=()=>{out.style.display='none';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('cp').onclick=async()=>{
+  const m=document.getElementById('cm');
+  try{await navigator.clipboard.writeText(txt.value);m.textContent='تم النسخ ✓'}
+  catch(e){txt.select();try{document.execCommand('copy');m.textContent='تم النسخ ✓'}catch(e2){m.textContent='حدّدوا النص وانسخوه يدوياً'}}
+};
+const ENDPOINT='PASTE_WEB_APP_URL_HERE';
+document.getElementById('sd').onclick=async()=>{
+  const b=document.getElementById('sd'),cm=document.getElementById('cm');
+  if(ENDPOINT.indexOf('http')!==0){cm.textContent='الإرسال المباشر غير مفعّل بعد، استخدموا نسخ النص';return}
+  b.disabled=true;cm.textContent='جارٍ الإرسال...';
+  try{
+    const a={};Q.forEach(q=>a[q.k]=val(q));
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({form:'palm',h:Q.map(q=>q.k+'. '+q.t),answers:a,text:txt.value})});
+    cm.textContent='تم إرسال إجاباتكم بنجاح ✓';
+  }catch(e){b.disabled=false;cm.textContent='تعذّر الإرسال، استخدموا نسخ النص وأرسلوه إلينا'}
+};
+</script>
+</body>
+</html>
